@@ -123,7 +123,10 @@ class Clinica_Export {
 	 * ------------------------------------------------------------------- */
 
 	public static function handle_csv() {
-		check_admin_referer( 'clinica_export_csv' );
+		// Proteção CSRF reforçada: verifica nonce e capacidade do usuário
+		if ( ! check_admin_referer( 'clinica_export_csv' ) ) {
+			wp_die( 'Falha na verificação de segurança. Tente novamente.', 403 );
+		}
 		if ( ! current_user_can( self::CAP ) ) {
 			wp_die( 'Sem permissão.' );
 		}
@@ -138,12 +141,16 @@ class Clinica_Export {
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="clinica-' . $tipo . '-' . gmdate( 'Y-m-d' ) . '.csv"' );
+		header( 'X-Robots-Tag: noindex, nofollow' ); // Previne indexação de dados sensíveis
 		echo $csv; // phpcs:ignore
 		exit;
 	}
 
 	public static function handle_zip() {
-		check_admin_referer( 'clinica_export_zip' );
+		// Proteção CSRF reforçada: verifica nonce e capacidade do usuário
+		if ( ! check_admin_referer( 'clinica_export_zip' ) ) {
+			wp_die( 'Falha na verificação de segurança. Tente novamente.', 403 );
+		}
 		if ( ! current_user_can( self::CAP ) ) {
 			wp_die( 'Sem permissão.' );
 		}
@@ -178,6 +185,7 @@ class Clinica_Export {
 		header( 'Content-Type: application/zip' );
 		header( 'Content-Disposition: attachment; filename="' . $nome . '"' );
 		header( 'Content-Length: ' . filesize( $tmp ) );
+		header( 'X-Robots-Tag: noindex, nofollow' ); // Previne indexação de dados sensíveis
 		readfile( $tmp ); // phpcs:ignore
 		unlink( $tmp );
 		exit;

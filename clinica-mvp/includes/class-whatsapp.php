@@ -32,6 +32,8 @@ class Clinica_Whatsapp {
 		if ( '' === $num ) {
 			return '';
 		}
-		return 'https://wa.me/' . $num . '?text=' . rawurlencode( $mensagem );
+		// Sanitização da mensagem para prevenir XSS via parâmetros URL
+		$mensagem_limpa = wp_strip_all_tags( $mensagem );
+		return 'https://wa.me/' . $num . '?text=' . rawurlencode( $mensagem_limpa );
 	}
 }
