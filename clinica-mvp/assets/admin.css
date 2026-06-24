@@ -1,0 +1,218 @@
+/* Clínica MVP — estilos do admin */
+
+.clinica-bar {
+	background: #e2e4e7;
+	border-radius: 6px;
+	height: 10px;
+	overflow: hidden;
+	width: 160px;
+	max-width: 100%;
+}
+.clinica-bar span {
+	background: #1a7f37;
+	display: block;
+	height: 100%;
+}
+
+.clinica-pacotes td { vertical-align: middle; }
+.clinica-pacote-esgotado { opacity: .6; }
+.clinica-pacote-expirado { opacity: .55; background: #fff6f6; }
+
+.clinica-tag-exp {
+	background: #b32d2e;
+	border-radius: 3px;
+	color: #fff;
+	font-size: 11px;
+	padding: 1px 5px;
+}
+
+.clinica-saldo-box { text-align: center; padding: 6px 0; }
+.clinica-saldo-box .clinica-bar { margin: 0 auto 8px; }
+.clinica-saldo-box strong { font-size: 22px; }
+
+.clinica-mov { margin: 6px 0 0; font-size: 12px; }
+.clinica-mov li { margin: 2px 0; }
+
+.clinica-status-tag {
+	border-radius: 3px;
+	color: #fff;
+	display: inline-block;
+	font-size: 11px;
+	padding: 2px 8px;
+}
+
+/* Agenda */
+.clinica-agenda-toolbar {
+	align-items: center;
+	display: flex;
+	gap: 18px;
+	margin: 12px 0;
+}
+.clinica-legenda { font-size: 12px; color: #50575e; }
+.clinica-legenda i {
+	border-radius: 2px;
+	display: inline-block;
+	height: 11px;
+	margin: 0 4px 0 10px;
+	vertical-align: middle;
+	width: 11px;
+}
+#clinica-calendar {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	max-width: 1100px;
+	padding: 14px;
+}
+
+/* Modal */
+.clinica-modal {
+	align-items: center;
+	background: rgba(0,0,0,.45);
+	display: flex;
+	inset: 0;
+	justify-content: center;
+	position: fixed;
+	z-index: 99999;
+}
+.clinica-modal-inner {
+	background: #fff;
+	border-radius: 8px;
+	max-width: 420px;
+	padding: 22px 24px;
+	width: 90%;
+}
+.clinica-modal-inner select,
+.clinica-modal-inner input { width: 100%; }
+.clinica-modal-actions {
+	align-items: center;
+	display: flex;
+	gap: 10px;
+	margin-top: 16px;
+}
+
+.clinica-toast {
+	background: #1a7f37;
+	border-radius: 4px;
+	color: #fff;
+	margin: 10px 0;
+	padding: 8px 14px;
+}
+
+/* Fotos antes/depois */
+.clinica-fotos-grupos {
+	display: flex;
+	gap: 24px;
+	flex-wrap: wrap;
+}
+.clinica-fotos-grupo { flex: 1; min-width: 240px; }
+.clinica-fotos-grupo h4 { margin: 0 0 6px; }
+.clinica-fotos-thumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 8px;
+	min-height: 24px;
+}
+.clinica-thumb {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	height: 80px;
+	width: 80px;
+	object-fit: cover;
+	background: #f0f0f1;
+}
+.clinica-thumb.removivel { cursor: pointer; }
+.clinica-thumb.removivel:hover { outline: 2px solid #b32d2e; }
+
+.clinica-galeria-item {
+	border-top: 1px solid #e2e4e7;
+	padding: 10px 0;
+}
+.clinica-galeria-par { display: flex; gap: 28px; flex-wrap: wrap; }
+.clinica-galeria-par em { display: block; color: #50575e; margin-bottom: 4px; }
+
+.clinica-tag-rec {
+	background: #1a7f37; border-radius: 3px; color: #fff; font-size: 11px; padding: 1px 6px;
+}
+.clinica-tag-desp {
+	background: #b32d2e; border-radius: 3px; color: #fff; font-size: 11px; padding: 1px 6px;
+}
+
+/* Financeiro */
+.clinica-cards { display: flex; gap: 14px; flex-wrap: wrap; margin: 16px 0; }
+.clinica-card {
+	background: #fff; border: 1px solid #dcdcde; border-left-width: 4px;
+	border-radius: 6px; padding: 12px 16px; min-width: 180px;
+}
+.clinica-card span { display: block; color: #50575e; font-size: 12px; }
+.clinica-card strong { font-size: 20px; }
+.clinica-card.receita { border-left-color: #1a7f37; }
+.clinica-card.despesa { border-left-color: #b32d2e; }
+.clinica-card.resultado.pos { border-left-color: #1a7f37; }
+.clinica-card.resultado.neg { border-left-color: #b32d2e; }
+.clinica-card.areceber { border-left-color: #d98500; }
+.clinica-fin-cols { display: flex; gap: 24px; flex-wrap: wrap; }
+.clinica-fin-col { flex: 1; min-width: 280px; }
+.clinica-fin-filtro { margin: 10px 0; display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+
+/* Financeiro — subtotal de filtro */
+.clinica-fin-subtotal {
+	background: #f6f7f7;
+	border-left: 4px solid #2271b1;
+	padding: 8px 12px;
+	margin: 12px 0;
+	display: inline-block;
+	border-radius: 0 4px 4px 0;
+}
+.clinica-fin-filtro label { font-size: 12px; color: #50575e; }
+.clinica-fin-filtro select { margin-top: 2px; }
+
+/* Fotos — galeria (várias fotos do paciente, além do antes/depois) */
+.clinica-fotos-galeria { margin-top: 18px; }
+.clinica-galeria-extra { margin-top: 10px; }
+.clinica-galeria-extra em { display: block; color: #50575e; margin-bottom: 4px; }
+
+/* Financeiro — filtro no mobile: campos empilham e cabem na tela */
+@media ( max-width: 782px ) {
+	.clinica-fin-filtro { gap: 10px; align-items: stretch; }
+	.clinica-fin-filtro label { display: block; width: 100%; }
+	.clinica-fin-filtro input,
+	.clinica-fin-filtro select {
+		display: block;
+		width: 100% !important;
+		box-sizing: border-box;
+		margin-top: 2px;
+	}
+	.clinica-fin-filtro .button { width: 100%; }
+	.clinica-fin-filtro .button-link { display: inline-block; margin-top: 4px; }
+}
+
+/* Resgate de pacotes + botão de WhatsApp */
+.clinica-resgate-tabela { margin-top: 8px; }
+.clinica-resgate h2 { font-size: 15px; }
+a.clinica-wa,
+a.clinica-wa:hover,
+a.clinica-wa:focus {
+	background: #25d366;
+	border-color: #1faa52;
+	color: #fff;
+	text-shadow: none;
+}
+a.clinica-wa:hover { background: #1faa52; }
+@media ( max-width: 782px ) {
+	.clinica-modal-actions { flex-wrap: wrap; }
+	.clinica-modal-actions .button,
+	.clinica-modal-actions .clinica-wa { width: 100%; text-align: center; }
+}
+
+/* Anamnese — grade de condições */
+.clinica-anamnese-cond {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 4px 16px;
+	margin: 4px 0 14px;
+}
+@media ( max-width: 782px ) {
+	.clinica-anamnese-cond { grid-template-columns: 1fr; }
+}
