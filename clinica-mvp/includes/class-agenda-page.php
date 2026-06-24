@@ -214,6 +214,20 @@ class Clinica_Agenda_Page {
 			wp_send_json_error( array( 'msg' => 'Cliente, procedimento e data/hora são obrigatórios.' ) );
 		}
 
+		// Validação de propriedade: verificar se o usuário tem permissão para editar os posts relacionados
+		if ( $id && ! current_user_can( 'edit_post', $id ) ) {
+			wp_send_json_error( array( 'msg' => 'Permissão negada para editar este agendamento.' ), 403 );
+		}
+		if ( $cliente && ! current_user_can( 'edit_post', $cliente ) ) {
+			wp_send_json_error( array( 'msg' => 'Permissão negada: cliente inválido.' ), 403 );
+		}
+		if ( $proc && ! current_user_can( 'edit_post', $proc ) ) {
+			wp_send_json_error( array( 'msg' => 'Permissão negada: procedimento inválido.' ), 403 );
+		}
+		if ( $prof && ! current_user_can( 'edit_post', $prof ) ) {
+			wp_send_json_error( array( 'msg' => 'Permissão negada: profissional inválido.' ), 403 );
+		}
+
 		$titulo = sprintf(
 			'%s · %s · %s',
 			get_the_title( $cliente ),
@@ -255,6 +269,11 @@ class Clinica_Agenda_Page {
 
 		if ( ! $id || ! array_key_exists( $status, Clinica_Meta_Agendamento::STATUS ) ) {
 			wp_send_json_error( array( 'msg' => 'Dados inválidos.' ) );
+		}
+
+		// Validação de propriedade: verificar permissão para editar o agendamento
+		if ( ! current_user_can( 'edit_post', $id ) ) {
+			wp_send_json_error( array( 'msg' => 'Permissão negada para alterar este agendamento.' ), 403 );
 		}
 
 		update_post_meta( $id, '_status', $status );

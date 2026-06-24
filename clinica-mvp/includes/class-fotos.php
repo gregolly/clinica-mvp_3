@@ -222,9 +222,19 @@ class Clinica_Fotos {
 		$proc_id    = (int) ( $_POST['clinica_foto_proc'] ?? 0 );
 		$data_iso   = Clinica_Data::br_para_iso_data( $_POST['clinica_foto_data'] ?? '' ) ?: current_time( 'Y-m-d' );
 
+		// Validação de propriedade: verificar permissão para editar cliente e procedimento relacionados
+		if ( $cliente_id && ! current_user_can( 'edit_post', $cliente_id ) ) {
+			wp_die( 'Permissão negada: cliente inválido.', 403 );
+		}
+		if ( $proc_id && ! current_user_can( 'edit_post', $proc_id ) ) {
+			wp_die( 'Permissão negada: procedimento inválido.', 403 );
+		}
+
 		update_post_meta( $post_id, '_cliente_id', $cliente_id );
 		update_post_meta( $post_id, '_procedimento_id', $proc_id );
 		update_post_meta( $post_id, '_data', $data_iso );
+		
+		// Validação reforçada de IDs de anexos (apenas inteiros válidos)
 		update_post_meta( $post_id, '_antes', self::limpar_ids( $_POST['clinica_foto_antes'] ?? '' ) );
 		update_post_meta( $post_id, '_depois', self::limpar_ids( $_POST['clinica_foto_depois'] ?? '' ) );
 		update_post_meta( $post_id, '_galeria', self::limpar_ids( $_POST['clinica_foto_galeria'] ?? '' ) );

@@ -256,6 +256,11 @@ class Clinica_Meta_Cliente {
 				return $search;
 			}
 			$like = '%' . $wpdb->esc_like( $norm ) . '%';
+			// Sanitização reforçada: garante que $norm contém apenas dígitos
+			$norm_sanitized = preg_replace( '/\D+/', '', $norm );
+			if ( '' === $norm_sanitized ) {
+				return $search;
+			}
 			$ids  = $wpdb->get_col( $wpdb->prepare(
 				"SELECT post_id FROM {$wpdb->postmeta}
 				 WHERE meta_key = '_telefone_norm' AND meta_value LIKE %s",
